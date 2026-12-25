@@ -1,0 +1,3 @@
+.demo-bar { position: relative; z-index: 5; margin: 0; padding: 8px 16px; background: #FFE2A3; color: #2A1204; font: 600 14px/1.4 Mukta, system-ui, sans-serif; text-align: center; }
+.demo-page { position: relative; }
+a[href="/refund"] { display: none; }

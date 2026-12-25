@@ -1,0 +1,32 @@
+/* The night shared by the new funnel (landing `ask`, form `guided`, preview `v3`): indigo sky, dawn clouds that
+   climb a little with every step, lit card edges and one set of icons. Art: /lp/img/night. Everything is scoped
+   to .layout-ask, .v3 and .sky, so the other variants are untouched. */
+:root { --sky-ease: cubic-bezier(.16, 1, .3, 1); }
+:is(.v3, .layout-ask) {
+  --card: linear-gradient(180deg, #33287C, #211956) padding-box, linear-gradient(180deg, #A698F2, #51459A 55%) border-box;
+  --chosen: linear-gradient(180deg, #6A4BD0, #4A2F9E) padding-box, linear-gradient(180deg, #FFE0A0, #FFB347) border-box;
+  --go: linear-gradient(100deg, #FFC45E, #FF9130);
+}
+.sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: url(stars.svg) 0 0 / 420px, #120C32; }
+.sky i { position: absolute; inset: 0; background: url(lp/img/night/sky.webp) center bottom / max(100%, 520px) auto no-repeat; opacity: .85; transform: translateY(calc((1 - var(--dawn, 0)) * 14% + 5%)); transition: transform .9s var(--sky-ease), opacity .5s; -webkit-mask: linear-gradient(transparent 25%, #000 50%); mask: linear-gradient(transparent 25%, #000 50%); }
+.sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#120C3266, #120C328C); }
+.sky:is([data-step="preview"], [data-step="report"]) i { opacity: .45; }
+
+.ic { display: block; flex: none; width: 44px; height: 44px; background: url(lp/img/night/icons.webp) 0 0 / 400% 300%; transition: transform .3s var(--sky-ease); }
+.ic-rings { background-position: 0 0; } .ic-job { background-position: 33.333% 0; } .ic-coins { background-position: 66.667% 0; } .ic-family { background-position: 100% 0; }
+.ic-shop { background-position: 0 50%; } .ic-health { background-position: 33.333% 50%; } .ic-hearts { background-position: 66.667% 50%; } .ic-home { background-position: 100% 50%; }
+.ic-book { background-position: 0 100%; } .ic-plane { background-position: 33.333% 100%; } .ic-lotus { background-position: 66.667% 100%; } .ic-star { background-position: 100% 100%; }
+.orb.moon { display: block; flex: none; border-radius: 50%; background: radial-gradient(circle at 62% 38%, #D9CDB4 0 9%, transparent 10%), radial-gradient(circle at 40% 66%, #DDD1B8 0 12%, transparent 13%), radial-gradient(circle at 32% 28%, #FFFDF4, #FBEFD0 50%, #C6A98C); }
+
+/* Touch: the control gives a little, and light spreads from the finger. */
+:is(.v3, .layout-ask) :is(.btn, .g-row, .chip, .asks a, .g-months button, .lang, .back, .sheet img) { transition: transform .14s ease-out, background-color .2s, border-color .2s; }
+:is(.v3, .layout-ask) :is(.btn, .g-row, .chip, .asks a, .g-months button):active:not(:disabled) { transform: scale(.965); }
+:is(.v3, .layout-ask) :is(.back, .lang):active { transform: scale(.94); } .layout-ask .sheet:active img { transform: scale(.98); }
+.has-rip { position: relative; overflow: hidden; }
+.rip { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #FFFFFFB0, #FFE2A366 55%, transparent 72%); }
+
+/* No cross-page view transition on purpose: the browser drops taps while one plays. The two pages share this sky instead. */
+@media (prefers-reduced-motion: reduce) {
+  .sky i, .ic, :is(.v3, .layout-ask) :is(.btn, .g-row, .chip, .asks a, .g-months button, .lang, .back, .sheet img) { transition: background-color .2s, border-color .2s; }
+  :is(.v3, .layout-ask) :is(.btn, .g-row, .chip, .asks a, .g-months button, .back, .lang):active:not(:disabled) { transform: none; opacity: .8; }
+}
